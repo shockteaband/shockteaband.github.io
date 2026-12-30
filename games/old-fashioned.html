@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Old Fashioned | Shock Tea</title>
+  <meta name="description" content="Drive through the desert and do flips.">
+  <link rel="icon" href="../assets/img/icon.png">
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <header><a href="../index.html#games">Back to Shock Tea</a><button id="sound" type="button">Sound on</button></header>
+  <main>
+    <canvas aria-label="Old Fashioned game"></canvas>
+    <form class="menu">
+      <h1>Old Fashioned</h1>
+      <p>Right to drive, left to brake. In the air, left and right flip you. On a phone, press the right or left side of the screen.</p>
+      <fieldset><legend>Who is driving?</legend><div class="pick">
+        <label><input type="radio" name="driver" value="nik"><img src="../assets/img/games/head-nik.webp" alt="">Nik</label>
+        <label><input type="radio" name="driver" value="quaid" checked><img src="../assets/img/games/head-quaid.webp" alt="">Quaid</label>
+        <label><input type="radio" name="driver" value="andrew"><img src="../assets/img/games/head-andrew.webp" alt="">Andrew</label>
+      </div></fieldset>
+      <fieldset><legend>What are you driving?</legend><div class="pick">
+        <label><input type="radio" name="ride" value="truck" checked><canvas width="260" height="130" data-ride="truck"></canvas>Andrew's truck</label>
+        <label><input type="radio" name="ride" value="van"><canvas width="260" height="130" data-ride="van"></canvas>The band van</label>
+      </div></fieldset>
+      <p id="note" role="status"></p>
+      <button class="go">Play</button>
+    </form>
+  </main>
+  <script src="game.js"></script>
+  <script src="old-fashioned.js"></script>
+</body>
+</html>
