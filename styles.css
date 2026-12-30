@@ -220,25 +220,28 @@ section, footer { padding: clamp(3.5rem, 9vw, 8rem) var(--edge); }
 .tours img { width: 100%; }
 @media (min-width: 900px) { .tours { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; } }
 
-/* Band: one row per member. Their heroes, printed in one ink, dissolve into
-   the member as you scroll. script.js adds .fades and sets --p. */
+/* Band: one row per member. Each spot takes turns between two photos. */
 .band { padding: 0; background: var(--ink); }
-.heroes, .us { display: grid; grid-template-columns: repeat(6, 1fr); height: 100vw; }
-.heroes { grid-template-rows: repeat(2, 1fr); }
-.us { grid-template-rows: repeat(2, 1fr); }
-.band img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 25%; grid-column: span 3; }
-.us img:first-child, .n3 img:first-child { grid-row: span 2; }
-.n5 img:nth-child(-n + 3) { grid-column: span 2; }
+.row { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 50vw 50vw; }
+.row > div { position: relative; overflow: hidden; }
+.row > div:first-child { grid-row: span 2; }
+.row img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+.row img + img { opacity: 0; }
 @media (min-width: 760px) {
-  .heroes, .us { display: flex; height: 41vw; }
-  .band img { flex: 1 1 0; width: 0; }
+  .row { grid-template: 41vw / repeat(3, 1fr); }
+  .row > div:first-child { grid-row: auto; }
 }
-.fades .row { position: relative; }
-.fades .us {
-  position: absolute;
-  inset: 0;
-  -webkit-mask-image: linear-gradient(100deg, #000 calc(var(--p, 0) * 150% - 50%), transparent calc(var(--p, 0) * 150%));
-  mask-image: linear-gradient(100deg, #000 calc(var(--p, 0) * 150% - 50%), transparent calc(var(--p, 0) * 150%));
+@media (prefers-reduced-motion: no-preference) {
+  .row img + img { animation: swap 12s infinite; }
+  .row > div:nth-child(2) img { animation-delay: -8s; }
+  .row > div:nth-child(3) img { animation-delay: -4s; }
+  .row:nth-child(2) img { animation-duration: 13s; }
+  .row:nth-child(3) img { animation-duration: 14s; }
+  .row:hover img { animation-play-state: paused; }
+}
+@keyframes swap {
+  0%, 42% { opacity: 0; }
+  50%, 92% { opacity: 1; }
 }
 
 /* Strips roll on their own and scroll by hand. */
@@ -270,32 +273,31 @@ dialog form { text-align: right; }
 .player { width: min(94vw, 1100px); background: var(--ink); }
 .player iframe { width: 100%; aspect-ratio: 16 / 9; max-height: 78vh; margin-top: 1rem; border: 0; }
 
-/* Tea */
-.tea { background: var(--hippo); }
-.tea-head { display: grid; gap: 1.2rem 4rem; margin-bottom: 2.5rem; }
-.tea-head p { max-width: 34rem; font-weight: 700; }
-.goods { display: grid; gap: 2rem 1.2rem; }
-.goods > li > a { display: block; text-decoration: none; font-weight: 700; }
-.goods img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #fff; margin-bottom: 0.7rem; }
-.goods li:first-child img { object-fit: contain; }
-.goods > li > a:hover span:first-of-type { text-decoration: underline; }
-.goods span:last-child { margin-left: 0.8rem; font-weight: 400; }
-.tea-note { margin-top: 2rem; }
-@media (min-width: 760px) {
-  .tea-head { grid-template-columns: 1.3fr 1fr; align-items: end; }
-  .goods { grid-template-columns: repeat(3, 1fr); }
-}
+/* Shop: a row on the front page, and everything on shop.html */
+.shop { background: var(--hippo); }
+.shop h2 { margin-bottom: 2rem; }
+.shop h2 a { text-decoration: none; }
+.shop ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; margin-bottom: 2rem; }
+.shop li a { display: block; font-weight: 700; text-decoration: none; }
+.shop li a:hover { text-decoration: underline; }
+.shop img { width: 100%; margin-bottom: 0.6rem; }
+@media (min-width: 760px) { .shop ul { grid-template-columns: repeat(4, 1fr); } }
 
-.buy { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.8rem; }
-.buy select { font: inherit; padding: 0.6rem; border: 2px solid var(--oxblood); background: #fff; color: var(--ink); }
-.goods .buy a { display: inline-block; }
-.goods .buy a:hover { background: var(--rust); }
-.cart { width: min(32rem, 100vw); height: 100dvh; max-height: none; margin: 0 0 0 auto; }
-.cart h2 { font-size: 3rem; margin: 1rem 0; }
-.cart li { display: grid; grid-template-columns: 1fr auto auto; gap: 1rem; align-items: center; padding: 0.8rem 0; border-top: 2px solid var(--rust); }
-.cart li button { font: inherit; background: none; border: 0; padding: 0.4rem; text-decoration: underline; cursor: pointer; }
-.cart .total { margin: 1.5rem 0; font-weight: 700; font-size: 1.3rem; }
-.cart-open { position: fixed; right: 1rem; bottom: 1rem; z-index: 4; }
+.store { background: var(--hippo); }
+.store .bar { background: var(--oxblood); color: var(--marigold); }
+.store main { padding: clamp(2.5rem, 6vw, 5rem) var(--edge); }
+.store h1 { margin: 0 0 2rem; font: 900 clamp(3.4rem, 10vw, 8rem)/0.9 var(--display); }
+.goods { display: grid; gap: 2.8rem 1.4rem; }
+.goods li { position: relative; scroll-margin-top: 1rem; }
+.goods h2 { margin: 0.9rem 0 0.3rem; font-size: 1.9rem; line-height: 1; }
+.goods .button { margin-top: 0.8rem; }
+.pics { display: flex; gap: 1.4rem; }
+.pics img { flex: 1; min-width: 0; aspect-ratio: 1; object-fit: contain; background: #fff; }
+.sold .pics { opacity: 0.45; }
+.stamp { position: absolute; top: 7rem; left: 50%; transform: translateX(-50%) rotate(-12deg); padding: 0.4rem 1.2rem; border: 5px solid; background: var(--oxblood); color: var(--marigold); font: 900 2.6rem/1 var(--display); white-space: nowrap; }
+.note { margin-top: 3.5rem; font-weight: 700; }
+@media (min-width: 620px) { .goods { grid-template-columns: repeat(2, 1fr); } .wide { grid-column: span 2; } }
+@media (min-width: 1000px) { .goods { grid-template-columns: repeat(3, 1fr); } }
 [hidden] { display: none !important; }
 
 /* Booking */

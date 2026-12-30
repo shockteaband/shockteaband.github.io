@@ -186,21 +186,6 @@ function livePhoto(canvas) {
   return draw;
 }
 
-function fadeRows() {
-  const band = document.querySelector(".band");
-  const rows = [...band.querySelectorAll(".row")];
-  band.classList.add("fades");
-  return () => {
-    for (const row of rows) {
-      const { top, height } = row.getBoundingClientRect();
-      if (top > innerHeight || top + height < 0) continue;
-      // Heroes flash by as the row comes in; it is all us by the time it is in view.
-      const middle = (top + height / 2) / innerHeight;
-      row.style.setProperty("--p", clamp((1.12 - middle) / 0.24).toFixed(3));
-    }
-  };
-}
-
 function roll(strip) {
   const list = strip.querySelector("ul");
   const originals = [...list.children];
@@ -254,7 +239,7 @@ document.querySelector(".videos").addEventListener("click", (e) => {
 });
 
 if (!still) {
-  const updates = [liftHero(), fadeRows(), ...[...document.querySelectorAll("[data-live]")].map(livePhoto)];
+  const updates = [liftHero(), ...[...document.querySelectorAll("[data-live]")].map(livePhoto)];
   let queued = false;
   const update = () => {
     queued = false;

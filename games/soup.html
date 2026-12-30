@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Eyeball Soup | Shock Tea</title>
-  <meta name="description" content="Eat the eyeballs, dodge the spiders and skulls.">
+  <meta name="description" content="A maze at the bottom of the eyeball soup.">
   <link rel="icon" href="../assets/img/icon.png">
   <link rel="stylesheet" href="game.css">
 </head>
@@ -14,8 +14,12 @@
     <canvas aria-label="Eyeball Soup game"></canvas>
     <form class="menu">
       <h1>Eyeball Soup</h1>
-      <img src="../assets/img/games/creature.webp" alt="The red many-eyed Shock Tea creature" width="260">
-      <p>Steer with the arrow keys, or point where you want to go. Eat eyeballs to grow. Honey clears out the spiders and skulls, the duck and butterfly are worth the most. Bite a spider or a skull and it is over.</p>
+      <p>Clear every eyeball out of the noodles. Honey makes the others slow and edible. Arrow keys, or swipe on a phone.</p>
+      <fieldset><legend>Who is hungry?</legend><div class="pick">
+        <label><input type="radio" name="eater" value="orb" checked><img src="../assets/img/games/orb.webp" alt="">Space orb</label>
+        <label><input type="radio" name="eater" value="fossil"><img src="../assets/img/games/fossil.webp" alt="">Fish skull</label>
+        <label><input type="radio" name="eater" value="creature"><img src="../assets/img/games/creature.webp" alt="">The creature</label>
+      </div></fieldset>
       <p id="note" role="status"></p>
       <button class="go">Play</button>
     </form>
