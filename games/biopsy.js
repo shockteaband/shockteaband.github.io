@@ -16,8 +16,8 @@ const CUTS = [
 const TOOLS = CUTS.map((c) => c.tool);
 
 // Where everything sits, for wide and tall screens.
-const WIDE = { size: [1000, 660], doc: [335, 118, 262], helper: [672, 118, 262], body: [180, 338, 1], pass: [612, 322], tray: [300, 596, 370, 58], tools: [836, 372, 158, 50], iv: [52, 190, 270], gas: [112, 80, 190], clippers: [120, 622] };
-const TALL = { size: [640, 1190], doc: [182, 150, 290], helper: [458, 150, 290], body: [68, 414, 0.9], pass: [520, 372], tray: [130, 686, 380, 66], tools: [30, 846, 400, 60], iv: [560, 985, 300], gas: [476, 846, 300], clippers: [250, 805] };
+const WIDE = { size: [1000, 660], doc: [335, 118, 262], helper: [672, 118, 262], body: [180, 338, 1], pass: [612, 322], tray: [300, 596, 370, 58], tools: [836, 372, 158, 50], iv: [52, 190, 270], gas: [112, 80, 190], hold: [96, 306], clippers: [120, 622] };
+const TALL = { size: [640, 1190], doc: [182, 150, 290], helper: [458, 150, 290], body: [68, 414, 0.9], pass: [520, 372], tray: [130, 686, 380, 66], tools: [30, 846, 400, 60], iv: [560, 985, 300], gas: [476, 846, 290], hold: [534, 1164], clippers: [250, 805] };
 const BODY = [620, 250];
 
 const near = ([ax, ay], [bx, by], x, y) => {
@@ -272,16 +272,26 @@ function ask(g, name) {
   s.helper = { text: `${name}. Here.`, t: 1.8 };
   g.beep(420, 0.08, "triangle", 1.3);
 }
-function gas(g) {
-  if (s.puff > 0) return;
-  s.puff = 0.8;
-  g.beep(180, 0.6, "sine", 0.6);
-  if (s.gas > 0.75) {
-    g.score = Math.max(0, g.score - 50);
-    s.helper = { text: "Easy! That was plenty. -50", t: 2 };
-  } else s.helper = { text: "Sweet dreams.", t: 1.4 };
-  s.gas = Math.min(1, s.gas + 0.6);
+// The gas fills for as long as you hold it.
+function gas(g, dt) {
+  if (s.gas >= 1) {
+    if (s.puff > 0) s.helper = { text: "That is plenty.", t: 1.6 };
+    s.puff = 0;
+    return;
+  }
+  if (s.puff <= 0) s.helper = { text: "Sweet dreams.", t: 1.4 };
+  if (s.puff < 0.1) {
+    s.puff = 0.3;
+    g.beep(150 + s.gas * 160, 0.3, "sine", 1.2);
+  }
+  s.gas = Math.min(1, s.gas + dt * 0.45);
 }
+const gasBox = (at) => {
+  const [ix, iy, ih] = at.iv;
+  const left = Math.min(ix - 48, at.gas[0] - 12, at.hold[0] - 66);
+  const top = Math.min(iy - ih / 2, at.gas[1] - 30);
+  return [left, top, Math.max(ix + 48, at.gas[0] + 34, at.hold[0] + 66) - left, at.hold[1] + 26 - top];
+};
 
 function scene(g, time) {
   const { ctx, w, h } = g;
@@ -425,6 +435,46 @@ function scene(g, time) {
   ctx.fillStyle = "#fff";
   ctx.fillRect(gx - 6, gy + gh * 0.6, 32, 3);
   g.text("Gas", gx + 10, gy - 12, 20, "#fff", "center");
+  // What to press: the G key, or a finger.
+  const [hx, hy] = at.hold;
+  const low = s.gas < 0.4;
+  const grow = low ? 1 + Math.sin(time * 10) * 0.06 : 1;
+  ctx.save();
+  ctx.translate(hx, hy);
+  ctx.scale(grow, grow);
+  ctx.fillStyle = s.puff > 0 ? "#4d9bd6" : low ? "#ffe04a" : "#ead94a";
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.roundRect(-62, -21, 124, 42, 10);
+  ctx.fill();
+  ctx.stroke();
+  ctx.font = '700 20px "Courier Prime", monospace';
+  ctx.textAlign = "center";
+  ctx.fillStyle = INK;
+  ctx.fillText("Hold", g.touch ? 14 : -20, 7);
+  if (g.touch) {
+    // A fingertip.
+    ctx.lineWidth = 3;
+    ctx.fillStyle = "#f1ece0";
+    ctx.beginPath();
+    ctx.roundRect(-42, -9, 14, 26, 7);
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(-35, -4, 13, Math.PI, 0);
+    ctx.stroke();
+  } else {
+    ctx.fillStyle = "#f6efdc";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.roundRect(18, -15, 32, 28, 6);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = INK;
+    ctx.fillText("G", 34, 6);
+  }
+  ctx.restore();
   if (s.gas > 0.4) for (let n = 0; n < 3; n++) g.text("z", bx - 90 + n * 16 + Math.sin(time * 2 + n) * 5, by + 40 - ((time * 22 + n * 24) % 72), 20 + n * 5, "#fff");
 
   // The assistant holds the tool out until you take it.
@@ -494,7 +544,7 @@ game({
     g.talk([
       [assistant, `${MEMBERS[pick.patient]} swallowed half the studio. It all has to come out.`],
       [assistant, "Ask me for a tool, then take it out of my hand. Everything in there needs a different one."],
-      [assistant, g.touch ? "Tap the drip when the gas runs low, or the patient starts to dance." : "Click the drip when the gas runs low, or the patient starts to dance."],
+      [assistant, `${g.touch ? "Hold your finger on the drip" : "Hold G, or hold the mouse on the drip,"} to fill up the gas. Let it run low and the patient starts to dance.`],
     ], () => (s.helper = { text: CUTS[0].hint, t: 5 }));
   },
   still: (g, dt, time) => scene(g, time),
@@ -512,15 +562,22 @@ game({
     const before = s.gas;
     s.gas = Math.max(0, s.gas - dt / 26);
     if (before >= 0.4 && s.gas < 0.4) {
-      s.helper = { text: `${MEMBERS[s.patient]} is moving! Gas!`, t: 3 };
+      s.helper = { text: `${MEMBERS[s.patient]} is moving! Hold ${g.touch ? "the drip" : "G"}!`, t: 3 };
       g.beep(700, 0.3, "square", 0.8);
     }
     const amp = s.gas < 0.4 ? ((0.4 - s.gas) / 0.4) * 16 : 0;
     s.sway = [Math.sin(time * 5.2) * amp, Math.cos(time * 7.1) * amp * 0.6];
 
     const { k, ox, oy } = view(g);
-    const mouse = { x: (pointer.x - ox) / k, y: (pointer.y - oy) / k };
-    const inBox = (x, y, w, h) => mouse.x > x && mouse.x < x + w && mouse.y > y && mouse.y < y + h;
+    const toScene = (p) => ({ x: (p.x - ox) / k, y: (p.y - oy) / k });
+    const mouse = toScene(pointer);
+    const within = (p, [x, y, w, h]) => p.x > x && p.x < x + w && p.y > y && p.y < y + h;
+    const inBox = (...box) => within(mouse, box);
+    // One finger can hold the gas while another works.
+    const box = gasBox(at);
+    const fingers = [...g.fingers.values()].map(toScene);
+    const worker = g.touch ? fingers.find((f) => !within(f, box)) : mouse;
+    if (keys.KeyG || (!s.held || g.touch) && fingers.some((f) => within(f, box))) gas(g, dt);
     const [ux, uy, uw, uh] = at.tools;
     let busy = false;
     if (g.hit && pointer.used) {
@@ -530,26 +587,21 @@ game({
           busy = true;
         }
       });
-      const [ix, iy, ih] = at.iv;
-      const left = Math.min(ix - 48, at.gas[0] - 12);
-      if (inBox(left, Math.min(iy - ih / 2, at.gas[1] - 30), Math.max(ix + 48, at.gas[0] + 34) - left, ih + 20)) {
-        gas(g);
-        busy = true;
-      }
-      s.lock = busy;
+      if (!g.touch && within(mouse, box)) busy = true;
+      if (!s.held) s.lock = busy;
     }
     TOOLS.forEach((name, n) => keys[`Digit${n + 1}`] && ask(g, name));
-    if (keys.KeyG) gas(g);
 
     if (pointer.used) {
       // On a phone the tip sits above the finger, so you can see it.
-      if (!g.touch || (pointer.down && !s.lock)) s.hand = { x: mouse.x, y: mouse.y - (g.touch ? 54 : 0) };
+      if (!g.touch) s.hand = mouse;
+      else if (worker && !s.lock) s.hand = { x: worker.x, y: worker.y - 54 };
     } else {
       const v = 150 * dt;
       s.hand.x = clamp(s.hand.x + ((keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0)) * v, 0, at.size[0]);
       s.hand.y = clamp(s.hand.y + ((keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0)) * v, 0, at.size[1]);
     }
-    const grab = pointer.down || keys.Space;
+    const grab = (g.touch ? Boolean(worker) : pointer.down) || keys.Space;
     if (!grab) s.lock = false;
 
     if (s.ask?.t > 0.5 && !s.held && Math.hypot(s.hand.x - at.pass[0], s.hand.y - at.pass[1]) < 52) {

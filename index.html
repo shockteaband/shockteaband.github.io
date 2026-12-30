@@ -47,8 +47,8 @@
         <nav aria-label="Main">
           <a href="#listen">Listen</a>
           <a href="#live">Live</a>
-          <a href="#games">Games</a>
           <a href="shop.html">Shop</a>
+          <a href="#games">Games</a>
           <a href="#booking">Booking</a>
         </nav>
         <ul class="social">
@@ -66,6 +66,7 @@
         <img class="room" src="assets/img/hero/room.webp" width="2900" height="1365" fetchpriority="high" alt="">
         <div class="stage" role="img" aria-label="The Drop The Ball cover: the three members of Shock Tea around a low table set for tea, with a sitar and a harmonium on the floor in front of them.">
           <img src="assets/img/hero/shadow.webp" width="1492" height="745" alt="" style="left:24.379%;top:39.414%;width:51.448%" data-fade data-name="shadow">
+          <img src="assets/img/hero/pot.webp" width="267" height="282" alt="" style="left:24.138%;top:40.806%;width:9.207%" data-move="-230 -330 -16 1.05 -500 -1300 -50 1.2" data-name="pot">
           <img src="assets/img/hero/amp-left.webp" width="269" height="286" alt="" style="left:25.793%;top:54.505%;width:9.276%" data-move="-395 -20 0 0.84 -1300 -160 0 0.6" data-name="amp-left">
           <img src="assets/img/hero/rack.webp" width="232" height="347" alt="" style="left:33.414%;top:51.355%;width:8.0%" data-move="-352 -45 0 0.84 -1250 -260 0 0.6" data-name="rack">
           <img src="assets/img/hero/amp-right.webp" width="262" height="261" alt="" style="left:66.483%;top:59.341%;width:9.034%" data-move="345 -30 0 0.86 1300 -160 0 0.6" data-name="amp-right">
@@ -73,8 +74,8 @@
           <img src="assets/img/hero/andrew.webp" width="266" height="505" alt="" style="left:41.0%;top:42.711%;width:9.172%" data-move="-20 -70 0 0.9 -20 -160 0 0.3" data-name="andrew">
           <img src="assets/img/hero/quaid.webp" width="353" height="434" alt="" style="left:53.655%;top:49.231%;width:12.172%" data-move="262 -105 0 0.9 1350 -260 0 0.6" data-name="quaid">
           <img src="assets/img/hero/strat.webp" width="153" height="356" alt="" style="left:67.931%;top:52.601%;width:5.276%" data-move="330 -230 14 1 1150 -900 60 1.1" data-name="strat">
-          <img src="assets/img/hero/plant-left.webp" width="267" height="204" alt="" style="left:24.138%;top:40.806%;width:9.207%" data-move="-230 -330 -16 1.05 -500 -1300 -50 1.2" data-name="plant-left">
-          <img src="assets/img/hero/bass.webp" width="105" height="321" alt="" style="left:28.69%;top:50.476%;width:3.621%" data-move="-420 -300 -14 1 -1150 -900 -60 1.1" data-name="bass">
+          <img src="assets/img/hero/bass.webp" width="143" height="491" alt="" style="left:27.862%;top:41.099%;width:4.931%" data-move="-420 -300 -14 1 -1150 -900 -60 1.1" data-name="bass">
+          <img src="assets/img/hero/plant-left.webp" width="267" height="282" alt="" style="left:24.138%;top:40.806%;width:9.207%" data-move="-230 -330 -16 1.05 -500 -1300 -50 1.2" data-name="plant-left">
           <img src="assets/img/hero/table.webp" width="473" height="258" alt="" style="left:41.138%;top:66.007%;width:16.31%" data-move="60 30 0 1.02 60 900 0 1.2" data-name="table">
           <img src="assets/img/hero/plant-table.webp" width="201" height="318" alt="" style="left:47.241%;top:44.835%;width:6.931%" data-move="40 -420 12 1.08 120 -1500 40 1.3" data-name="plant-table">
           <canvas class="pour" width="1450" height="1400"></canvas>
@@ -93,23 +94,44 @@
   </header>
 
   <main>
-    <section class="first" aria-label="Live videos">
-      <div class="triple">
-        <a class="video tall" data-video="szhMIixqg0E" href="https://www.youtube.com/watch?v=szhMIixqg0E">
-          <img src="assets/img/live-photo/biopsy/18.webp" width="640" height="800" loading="lazy" alt="Nik singing and playing a standing sitar under red and purple light at 529.">
-          <canvas width="640" height="800" data-live="biopsy" data-frames="37" aria-hidden="true"></canvas>
-          <span>Play Meet You In A Biopsy at 529</span>
-        </a>
-        <a class="video tall" data-video="2Mvf5Jmgr2Y" href="https://www.youtube.com/watch?v=2Mvf5Jmgr2Y">
-          <img src="assets/img/live-photo/aubfest/18.webp" width="640" height="800" loading="lazy" alt="Quaid playing guitar on the Aubfest stage, seen over the crowd.">
-          <canvas width="640" height="800" data-live="aubfest" data-frames="37" aria-hidden="true"></canvas>
-          <span>Play When I Need You at Aubfest</span>
-        </a>
-        <a class="video tall" data-video="9ONS1wdUBFU" href="https://www.youtube.com/watch?v=9ONS1wdUBFU">
-          <img src="assets/img/live-photo/georgia/18.webp" width="640" height="800" loading="lazy" alt="Andrew playing bass on the Georgia Theatre rooftop at night.">
-          <canvas width="640" height="800" data-live="georgia" data-frames="37" aria-hidden="true"></canvas>
-          <span>Play Fair Weather 2 at Georgia Theatre</span>
-        </a>
+    <section class="watch" id="watch" aria-label="Videos">
+      <div class="strip videos" tabindex="0" role="region" aria-label="Live videos" data-wait="4">
+        <ul>
+          <li class="big"><a data-play="szhMIixqg0E" href="https://www.youtube.com/watch?v=szhMIixqg0E"><img src="assets/img/live-photo/biopsy/18.webp" width="640" height="800" alt="Nik singing and playing a standing sitar under red and purple light at 529."><canvas width="640" height="800" data-live="biopsy" data-frames="37" aria-hidden="true"></canvas><span>Meet You In A Biopsy at 529</span></a></li>
+          <li class="big"><a data-play="2Mvf5Jmgr2Y" href="https://www.youtube.com/watch?v=2Mvf5Jmgr2Y"><img src="assets/img/live-photo/aubfest/18.webp" width="640" height="800" alt="Quaid playing guitar on the Aubfest stage, seen over the crowd."><canvas width="640" height="800" data-live="aubfest" data-frames="37" aria-hidden="true"></canvas><span>When I Need You at Aubfest</span></a></li>
+          <li class="big"><a data-play="9ONS1wdUBFU" href="https://www.youtube.com/watch?v=9ONS1wdUBFU"><img src="assets/img/live-photo/georgia/18.webp" width="640" height="800" alt="Andrew playing bass on the Georgia Theatre rooftop at night."><canvas width="640" height="800" data-live="georgia" data-frames="37" aria-hidden="true"></canvas><span>Fair Weather 2 at Georgia Theatre</span></a></li>
+          <li><a data-play="vaaMks8NS5k" href="https://www.youtube.com/watch?v=vaaMks8NS5k"><img src="assets/img/videos/vaaMks8NS5k.webp" width="640" height="360" loading="lazy" alt=""><span>Drop The Ball + Mask at 529</span></a></li>
+          <li><a data-play="8cCSs29-og0" href="https://www.youtube.com/watch?v=8cCSs29-og0"><img src="assets/img/videos/8cCSs29-og0.webp" width="640" height="360" loading="lazy" alt=""><span>Drop The Ball at Aisle 5</span></a></li>
+          <li class="tall"><a data-play="C64l7qA_QnM" href="https://www.youtube.com/watch?v=C64l7qA_QnM"><img src="assets/img/videos/C64l7qA_QnM.webp" width="270" height="480" loading="lazy" alt=""><span>Festival vibes</span></a></li>
+          <li><a data-play="WhHr0INoCf4" href="https://www.youtube.com/watch?v=WhHr0INoCf4"><img src="assets/img/videos/WhHr0INoCf4.webp" width="640" height="360" loading="lazy" alt=""><span>When I Need You, Georgia Theatre rooftop</span></a></li>
+          <li><a data-play="Q-yPw9N6Or8" href="https://www.youtube.com/watch?v=Q-yPw9N6Or8"><img src="assets/img/videos/Q-yPw9N6Or8.webp" width="640" height="360" loading="lazy" alt=""><span>Joy at Aisle 5</span></a></li>
+          <li class="tall"><a data-play="3XPs5nFmSy8" href="https://www.youtube.com/watch?v=3XPs5nFmSy8"><img src="assets/img/videos/3XPs5nFmSy8.webp" width="770" height="720" style="width:calc(var(--row) * 2.14)" loading="lazy" alt=""><span>Full set at 529</span></a></li>
+          <li><a data-play="RHxwEzEm_Bs" href="https://www.youtube.com/watch?v=RHxwEzEm_Bs"><img src="assets/img/videos/RHxwEzEm_Bs.webp" width="640" height="360" loading="lazy" alt=""><span>Old Fashioned, live in Atlanta</span></a></li>
+          <li><a data-play="ifRQoIx2kOo" href="https://www.youtube.com/watch?v=ifRQoIx2kOo"><img src="assets/img/videos/ifRQoIx2kOo.webp" width="640" height="360" loading="lazy" alt=""><span>Full concert at Aisle 5</span></a></li>
+          <li class="tall"><a data-play="Ym3yDSFK2Rs" href="https://www.youtube.com/watch?v=Ym3yDSFK2Rs"><img src="assets/img/videos/Ym3yDSFK2Rs.webp" width="270" height="480" loading="lazy" alt=""><span>Sitar rock on VHS</span></a></li>
+          <li><a data-play="868fog_uhbo" href="https://www.youtube.com/watch?v=868fog_uhbo"><img src="assets/img/videos/868fog_uhbo.webp" width="640" height="360" loading="lazy" alt=""><span>Fair Weather, Georgia Theatre rooftop</span></a></li>
+          <li><a data-play="pncjVEgCyLs" href="https://www.youtube.com/watch?v=pncjVEgCyLs"><img src="assets/img/videos/pncjVEgCyLs.webp" width="640" height="360" loading="lazy" alt=""><span>Kama Sutra at Smith's</span></a></li>
+          <li class="tall"><a data-play="2c4ivtoeOQg" href="https://www.youtube.com/watch?v=2c4ivtoeOQg"><img src="assets/img/videos/2c4ivtoeOQg.webp" width="270" height="480" loading="lazy" alt=""><span>The crowd goes wild</span></a></li>
+          <li><a data-play="gX47REujEHU" href="https://www.youtube.com/watch?v=gX47REujEHU"><img src="assets/img/videos/gX47REujEHU.webp" width="640" height="360" loading="lazy" alt=""><span>Someone's Honey at 529</span></a></li>
+          <li><a data-play="OJLI8wDErug" href="https://www.youtube.com/watch?v=OJLI8wDErug"><img src="assets/img/videos/OJLI8wDErug.webp" width="640" height="360" loading="lazy" alt=""><span>Hendershot's, Athens</span></a></li>
+          <li class="tall"><a data-play="cCvli3RwEU4" href="https://www.youtube.com/watch?v=cCvli3RwEU4"><img src="assets/img/videos/cCvli3RwEU4.webp" width="270" height="480" loading="lazy" alt=""><span>Sitar, harmonium and tabla</span></a></li>
+          <li><a data-play="TtHbO75cJto" href="https://www.youtube.com/watch?v=TtHbO75cJto"><img src="assets/img/videos/TtHbO75cJto.webp" width="640" height="360" loading="lazy" alt=""><span>Joy, Georgia Theatre rooftop</span></a></li>
+          <li><a data-play="w2n1MLeo4eI" href="https://www.youtube.com/watch?v=w2n1MLeo4eI"><img src="assets/img/videos/w2n1MLeo4eI.webp" width="640" height="360" loading="lazy" alt=""><span>Drop The Ball at Smith's</span></a></li>
+          <li class="tall"><a data-play="Ez5lGeXpl-0" href="https://www.youtube.com/watch?v=Ez5lGeXpl-0"><img src="assets/img/videos/Ez5lGeXpl-0.webp" width="270" height="480" loading="lazy" alt=""><span>A legendary psych lineup</span></a></li>
+          <li><a data-play="9hK-YYXZM5k" href="https://www.youtube.com/watch?v=9hK-YYXZM5k"><img src="assets/img/videos/9hK-YYXZM5k.webp" width="640" height="360" loading="lazy" alt=""><span>Fair Weather at 529</span></a></li>
+          <li><a data-play="Bj_tlNrMX4k" href="https://www.youtube.com/watch?v=Bj_tlNrMX4k"><img src="assets/img/videos/Bj_tlNrMX4k.webp" width="640" height="360" loading="lazy" alt=""><span>Flicker Theatre, Athens</span></a></li>
+          <li class="tall"><a data-play="xU-HjD5ZLfQ" href="https://www.youtube.com/watch?v=xU-HjD5ZLfQ"><img src="assets/img/videos/xU-HjD5ZLfQ.webp" width="270" height="480" loading="lazy" alt=""><span>Sitar rock at the bar</span></a></li>
+          <li><a data-play="E4SJEY6n_wE" href="https://www.youtube.com/watch?v=E4SJEY6n_wE"><img src="assets/img/videos/E4SJEY6n_wE.webp" width="640" height="360" loading="lazy" alt=""><span>Meet You In A Biopsy</span></a></li>
+          <li><a data-play="1tjD4dVY1ho" href="https://www.youtube.com/watch?v=1tjD4dVY1ho"><img src="assets/img/videos/1tjD4dVY1ho.webp" width="640" height="360" loading="lazy" alt=""><span>Georgia Theatre rooftop</span></a></li>
+          <li class="tall"><a data-play="UjKXj6MFp5w" href="https://www.youtube.com/watch?v=UjKXj6MFp5w"><img src="assets/img/videos/UjKXj6MFp5w.webp" width="270" height="480" loading="lazy" alt=""><span>Groovy Thursday at The Masquerade</span></a></li>
+          <li><a data-play="aUgHBrqulBk" href="https://www.youtube.com/watch?v=aUgHBrqulBk"><img src="assets/img/videos/aUgHBrqulBk.webp" width="640" height="360" loading="lazy" alt=""><span>EP release night, Atlanta</span></a></li>
+          <li><a data-play="vQ1jTrXy4FA" href="https://www.youtube.com/watch?v=vQ1jTrXy4FA"><img src="assets/img/videos/vQ1jTrXy4FA.webp" width="640" height="360" loading="lazy" alt=""><span>Hendershot's, Athens</span></a></li>
+          <li class="tall"><a data-play="FkbsMZUMFow" href="https://www.youtube.com/watch?v=FkbsMZUMFow"><img src="assets/img/videos/FkbsMZUMFow.webp" width="270" height="480" loading="lazy" alt=""><span>Electric sitar</span></a></li>
+          <li><a data-play="xR4_deN196E" href="https://www.youtube.com/watch?v=xR4_deN196E"><img src="assets/img/videos/xR4_deN196E.webp" width="640" height="360" loading="lazy" alt=""><span>Georgia Theatre rooftop</span></a></li>
+          <li><a data-play="MqXi0W05S3Q" href="https://www.youtube.com/watch?v=MqXi0W05S3Q"><img src="assets/img/videos/MqXi0W05S3Q.webp" width="640" height="360" loading="lazy" alt=""><span>EP release night, Atlanta</span></a></li>
+          <li><a data-play="yo7SfxARVyc" href="https://www.youtube.com/watch?v=yo7SfxARVyc"><img src="assets/img/videos/yo7SfxARVyc.webp" width="640" height="360" loading="lazy" alt=""><span>Hendershot's, Athens</span></a></li>
+          <li><a data-play="0zFYBt6mT_4" href="https://www.youtube.com/watch?v=0zFYBt6mT_4"><img src="assets/img/videos/0zFYBt6mT_4.webp" width="640" height="360" loading="lazy" alt=""><span>Georgia Theatre rooftop</span></a></li>
+        </ul>
       </div>
     </section>
 
@@ -137,6 +159,14 @@
         <li>Patient One</li>
         <li>Tranq</li>
       </ol>
+      <div class="unreleased">
+        <h3>Not out yet. Hear them live.</h3>
+        <ul>
+          <li><a data-play="Q-yPw9N6Or8" href="https://www.youtube.com/watch?v=Q-yPw9N6Or8"><img src="assets/img/videos/Q-yPw9N6Or8.webp" width="640" height="360" loading="lazy" alt=""><strong>Joy</strong> <span>Aisle 5</span></a></li>
+          <li><a data-play="2Mvf5Jmgr2Y" href="https://www.youtube.com/watch?v=2Mvf5Jmgr2Y"><img src="assets/img/live-photo/aubfest/18.webp" width="640" height="800" loading="lazy" alt=""><strong>When I Need You</strong> <span>Aubfest</span></a></li>
+          <li><a data-play="9ONS1wdUBFU" href="https://www.youtube.com/watch?v=9ONS1wdUBFU"><img src="assets/img/live-photo/georgia/18.webp" width="640" height="800" loading="lazy" alt=""><strong>Fair Weather 2</strong> <span>Georgia Theatre</span></a></li>
+        </ul>
+      </div>
     </section>
 
     <section class="singles" aria-labelledby="singles-title">
@@ -150,73 +180,105 @@
       </ul>
     </section>
 
-    <section class="games" id="games">
-      <h2>Games</h2>
-      <ul>
-        <li><a href="games/old-fashioned.html"><img src="assets/img/old-fashioned.jpg" width="600" height="600" loading="lazy" alt=""><strong>Old Fashioned</strong><span>Three roads, one gig. Jump the skulls, drink the tea.</span></a></li>
-        <li><a href="games/biopsy.html"><img src="assets/img/meet-you-in-a-biopsy.jpg" width="600" height="600" loading="lazy" alt=""><strong>Meet You In A Biopsy</strong><span>Step into the cover and operate on a bandmate.</span></a></li>
-        <li><a href="games/soup.html"><img src="assets/img/games/bowl.webp" width="359" height="307" loading="lazy" alt=""><strong>Eyeball Soup</strong><span>There is a maze at the bottom of the bowl.</span></a></li>
-      </ul>
-    </section>
-
     <section class="live" id="live">
       <div class="live-body">
-        <div class="shows">
+        <div>
           <h2>Live</h2>
           <div id="shows" aria-live="polite">
             <p>See dates and tickets on <a href="https://www.bandsintown.com/a/15545246-shock-tea">Bandsintown</a>.</p>
           </div>
-          <h3>Played this fall</h3>
-          <ul class="past">
-            <li><span>Nov 13</span> HC Biergarten, Atlanta</li>
-            <li><span>Oct 31</span> Three Creeks Camp, Anderson SC</li>
-            <li><span>Oct 23</span> Black Fox Recording, Murfreesboro TN</li>
-            <li><span>Oct 17</span> Cine Lab, Athens GA</li>
-            <li><span>Sep 26</span> Snug Harbor, Charlotte NC</li>
+          <form class="signup" action="https://docs.google.com/forms/d/e/1FAIpQLSfglDFkebJ5iZDX_4b4d2BeXG6rKewrWHQdkz3Ylia3Gck0hg/formResponse" method="post">
+            <label for="signup-email">Join the mailing list</label>
+            <div>
+              <input id="signup-email" type="email" name="entry.1575359010" autocomplete="email" placeholder="you@example.com" required>
+              <button class="button">Sign up</button>
+            </div>
+            <p>Shows, new music and merch. To leave, email shockteaband@gmail.com.</p>
+          </form>
+        </div>
+        <div class="past">
+          <h3>Past shows</h3>
+          <ul id="past">
+            <li><span>Nov 13</span> <span>HC Biergarten, Atlanta, GA</span></li>
+            <li><span>Oct 31</span> <span>Three Creeks Camp And Nature Preserve, Anderson, SC</span></li>
+            <li><span>Oct 23</span> <span>Black Fox Recording, Murfreesboro, TN</span></li>
+            <li><span>Oct 17</span> <span>Cine Lab, Athens, GA</span></li>
+            <li><span>Sep 26</span> <span>Snug Harbor, Charlotte, NC</span></li>
+            <li><span>Sep 12</span> <span>GPS Fest, Philadelphia, PA</span></li>
+            <li><span>Sep 5</span> <span>Vinyl at Center Stage, Atlanta, GA</span></li>
+            <li><span>Aug 22</span> <span>Betsy's Barn, Todd, NC</span></li>
           </ul>
+          <p><a href="https://www.bandsintown.com/a/15545246-shock-tea">See them all on Bandsintown</a></p>
         </div>
       </div>
-      <div class="strip videos" tabindex="0" role="region" aria-label="More videos">
+      <div class="strip posters" tabindex="0" role="region" aria-label="Tour and show posters">
         <ul>
-          <li><a data-play="vaaMks8NS5k" href="https://www.youtube.com/watch?v=vaaMks8NS5k"><img src="assets/img/videos/vaaMks8NS5k.webp" width="640" height="360" loading="lazy" alt=""><span>Drop The Ball + Mask at 529</span></a></li>
-          <li><a data-play="3XPs5nFmSy8" href="https://www.youtube.com/watch?v=3XPs5nFmSy8"><img src="assets/img/videos/3XPs5nFmSy8.webp" width="640" height="360" loading="lazy" alt=""><span>Full set at 529</span></a></li>
-          <li><a data-play="8cCSs29-og0" href="https://www.youtube.com/watch?v=8cCSs29-og0"><img src="assets/img/videos/8cCSs29-og0.webp" width="640" height="360" loading="lazy" alt=""><span>Drop The Ball at Aisle 5</span></a></li>
-          <li><a data-play="C64l7qA_QnM" href="https://www.youtube.com/watch?v=C64l7qA_QnM"><img src="assets/img/videos/C64l7qA_QnM.webp" width="270" height="480" loading="lazy" alt=""><span>Festival vibes</span></a></li>
-          <li><a data-play="WhHr0INoCf4" href="https://www.youtube.com/watch?v=WhHr0INoCf4"><img src="assets/img/videos/WhHr0INoCf4.webp" width="640" height="360" loading="lazy" alt=""><span>When I Need You, Georgia Theatre rooftop</span></a></li>
-          <li><a data-play="Q-yPw9N6Or8" href="https://www.youtube.com/watch?v=Q-yPw9N6Or8"><img src="assets/img/videos/Q-yPw9N6Or8.webp" width="640" height="360" loading="lazy" alt=""><span>Joy at Aisle 5</span></a></li>
-          <li><a data-play="RHxwEzEm_Bs" href="https://www.youtube.com/watch?v=RHxwEzEm_Bs"><img src="assets/img/videos/RHxwEzEm_Bs.webp" width="640" height="360" loading="lazy" alt=""><span>Old Fashioned, live in Atlanta</span></a></li>
-          <li><a data-play="Ym3yDSFK2Rs" href="https://www.youtube.com/watch?v=Ym3yDSFK2Rs"><img src="assets/img/videos/Ym3yDSFK2Rs.webp" width="270" height="480" loading="lazy" alt=""><span>Sitar rock on VHS</span></a></li>
-          <li><a data-play="ifRQoIx2kOo" href="https://www.youtube.com/watch?v=ifRQoIx2kOo"><img src="assets/img/videos/ifRQoIx2kOo.webp" width="640" height="360" loading="lazy" alt=""><span>Full concert at Aisle 5</span></a></li>
-          <li><a data-play="868fog_uhbo" href="https://www.youtube.com/watch?v=868fog_uhbo"><img src="assets/img/videos/868fog_uhbo.webp" width="640" height="360" loading="lazy" alt=""><span>Fair Weather, Georgia Theatre rooftop</span></a></li>
-          <li><a data-play="pncjVEgCyLs" href="https://www.youtube.com/watch?v=pncjVEgCyLs"><img src="assets/img/videos/pncjVEgCyLs.webp" width="640" height="360" loading="lazy" alt=""><span>Kama Sutra at Smith's</span></a></li>
-          <li><a data-play="2c4ivtoeOQg" href="https://www.youtube.com/watch?v=2c4ivtoeOQg"><img src="assets/img/videos/2c4ivtoeOQg.webp" width="270" height="480" loading="lazy" alt=""><span>The crowd goes wild</span></a></li>
-          <li><a data-play="gX47REujEHU" href="https://www.youtube.com/watch?v=gX47REujEHU"><img src="assets/img/videos/gX47REujEHU.webp" width="640" height="360" loading="lazy" alt=""><span>Someone's Honey at 529</span></a></li>
-          <li><a data-play="OJLI8wDErug" href="https://www.youtube.com/watch?v=OJLI8wDErug"><img src="assets/img/videos/OJLI8wDErug.webp" width="640" height="360" loading="lazy" alt=""><span>Hendershot's, Athens</span></a></li>
-          <li><a data-play="TtHbO75cJto" href="https://www.youtube.com/watch?v=TtHbO75cJto"><img src="assets/img/videos/TtHbO75cJto.webp" width="640" height="360" loading="lazy" alt=""><span>Joy, Georgia Theatre rooftop</span></a></li>
-          <li><a data-play="cCvli3RwEU4" href="https://www.youtube.com/watch?v=cCvli3RwEU4"><img src="assets/img/videos/cCvli3RwEU4.webp" width="270" height="480" loading="lazy" alt=""><span>Sitar, harmonium and tabla</span></a></li>
-          <li><a data-play="w2n1MLeo4eI" href="https://www.youtube.com/watch?v=w2n1MLeo4eI"><img src="assets/img/videos/w2n1MLeo4eI.webp" width="640" height="360" loading="lazy" alt=""><span>Drop The Ball at Smith's</span></a></li>
-          <li><a data-play="9hK-YYXZM5k" href="https://www.youtube.com/watch?v=9hK-YYXZM5k"><img src="assets/img/videos/9hK-YYXZM5k.webp" width="640" height="360" loading="lazy" alt=""><span>Fair Weather at 529</span></a></li>
-          <li><a data-play="Bj_tlNrMX4k" href="https://www.youtube.com/watch?v=Bj_tlNrMX4k"><img src="assets/img/videos/Bj_tlNrMX4k.webp" width="640" height="360" loading="lazy" alt=""><span>Flicker Theatre, Athens</span></a></li>
-          <li><a data-play="Ez5lGeXpl-0" href="https://www.youtube.com/watch?v=Ez5lGeXpl-0"><img src="assets/img/videos/Ez5lGeXpl-0.webp" width="270" height="480" loading="lazy" alt=""><span>A legendary psych lineup</span></a></li>
-          <li><a data-play="E4SJEY6n_wE" href="https://www.youtube.com/watch?v=E4SJEY6n_wE"><img src="assets/img/videos/E4SJEY6n_wE.webp" width="640" height="360" loading="lazy" alt=""><span>Meet You In A Biopsy</span></a></li>
-          <li><a data-play="1tjD4dVY1ho" href="https://www.youtube.com/watch?v=1tjD4dVY1ho"><img src="assets/img/videos/1tjD4dVY1ho.webp" width="640" height="360" loading="lazy" alt=""><span>Georgia Theatre rooftop</span></a></li>
-          <li><a data-play="aUgHBrqulBk" href="https://www.youtube.com/watch?v=aUgHBrqulBk"><img src="assets/img/videos/aUgHBrqulBk.webp" width="640" height="360" loading="lazy" alt=""><span>EP release night, Atlanta</span></a></li>
-          <li><a data-play="xU-HjD5ZLfQ" href="https://www.youtube.com/watch?v=xU-HjD5ZLfQ"><img src="assets/img/videos/xU-HjD5ZLfQ.webp" width="270" height="480" loading="lazy" alt=""><span>Sitar rock at the bar</span></a></li>
-          <li><a data-play="vQ1jTrXy4FA" href="https://www.youtube.com/watch?v=vQ1jTrXy4FA"><img src="assets/img/videos/vQ1jTrXy4FA.webp" width="640" height="360" loading="lazy" alt=""><span>Hendershot's, Athens</span></a></li>
-          <li><a data-play="xR4_deN196E" href="https://www.youtube.com/watch?v=xR4_deN196E"><img src="assets/img/videos/xR4_deN196E.webp" width="640" height="360" loading="lazy" alt=""><span>Georgia Theatre rooftop</span></a></li>
-          <li><a data-play="MqXi0W05S3Q" href="https://www.youtube.com/watch?v=MqXi0W05S3Q"><img src="assets/img/videos/MqXi0W05S3Q.webp" width="640" height="360" loading="lazy" alt=""><span>EP release night, Atlanta</span></a></li>
-          <li><a data-play="UjKXj6MFp5w" href="https://www.youtube.com/watch?v=UjKXj6MFp5w"><img src="assets/img/videos/UjKXj6MFp5w.webp" width="270" height="480" loading="lazy" alt=""><span>Groovy Thursday at The Masquerade</span></a></li>
-          <li><a data-play="yo7SfxARVyc" href="https://www.youtube.com/watch?v=yo7SfxARVyc"><img src="assets/img/videos/yo7SfxARVyc.webp" width="640" height="360" loading="lazy" alt=""><span>Hendershot's, Athens</span></a></li>
-          <li><a data-play="0zFYBt6mT_4" href="https://www.youtube.com/watch?v=0zFYBt6mT_4"><img src="assets/img/videos/0zFYBt6mT_4.webp" width="640" height="360" loading="lazy" alt=""><span>Georgia Theatre rooftop</span></a></li>
-          <li><a data-play="FkbsMZUMFow" href="https://www.youtube.com/watch?v=FkbsMZUMFow"><img src="assets/img/videos/FkbsMZUMFow.webp" width="270" height="480" loading="lazy" alt=""><span>Electric sitar</span></a></li>
+          <li><a href="https://www.instagram.com/p/DbJHDrukQJr/"><img src="assets/img/posters/tour-2026-summer.webp" width="900" height="1200" loading="lazy" alt="Drop The Ball tour poster, summer and fall 2026"></a></li>
+          <li><a href="https://www.instagram.com/p/DXgCJqXl-qr/"><img src="assets/img/posters/tour-2026-spring.webp" width="900" height="1054" loading="lazy" alt="Drop The Ball EP release tour poster, spring 2026"></a></li>
+          <li><a href="https://www.instagram.com/p/DORNFNKkWVb/"><img src="assets/img/posters/tour-2025-fall.webp" width="900" height="1200" loading="lazy" alt="2025 fall show dates poster"></a></li>
+          <li><a href="https://www.instagram.com/p/DMVzKNhOS6A/"><img src="assets/img/posters/tour-2025-summer.webp" width="900" height="1125" loading="lazy" alt="2025 summer show dates poster"></a></li>
+          <li><a href="https://www.instagram.com/p/DWwvL_hlBgG/"><img src="assets/img/posters/city-of-the-sun-aisle-5-atlanta.webp" width="600" height="799" loading="lazy" alt="City of the Sun, Aisle 5, Atlanta"></a></li>
+          <li><a href="https://www.instagram.com/p/DV_gaB1ESm0/"><img src="assets/img/posters/aubfest.webp" width="512" height="640" loading="lazy" alt="Aubfest VIII, Auburn"></a></li>
+          <li><a href="https://www.instagram.com/p/DYU4yqVESSU/"><img src="assets/img/posters/grocery-bag-eyedrum-atlanta.webp" width="640" height="853" loading="lazy" alt="Grocery Bag, Eyedrum, Atlanta"></a></li>
+          <li><a href="https://www.instagram.com/p/DObXokKDZxf/"><img src="assets/img/posters/camp-transylvania.webp" width="640" height="800" loading="lazy" alt="Camp Transylvania"></a></li>
+          <li><a href="https://www.instagram.com/p/DMBJb9CPBpG/"><img src="assets/img/posters/the-nick.webp" width="640" height="808" loading="lazy" alt="The Nick, Birmingham"></a></li>
+          <li><a href="https://www.instagram.com/p/DIwyhotP5VW/"><img src="assets/img/posters/sunbeam-sound-machine-aisle-5-atlanta.webp" width="640" height="800" loading="lazy" alt="Sunbeam Sound Machine, Aisle 5, Atlanta"></a></li>
+          <li><a href="https://www.instagram.com/p/DOjT1tMDcrD/"><img src="assets/img/posters/the-ghastly-gathering-marietta.webp" width="640" height="753" loading="lazy" alt="The Ghastly Gathering, Marietta"></a></li>
+          <li><a href="https://www.instagram.com/p/DbBi5_hlP9c/"><img src="assets/img/posters/avl.webp" width="640" height="804" loading="lazy" alt="AVL Sounds Fest, Asheville"></a></li>
+          <li><a href="https://www.instagram.com/p/DHghHbXur1o/"><img src="assets/img/posters/the-driptones-the-masquerade-atlanta.webp" width="640" height="792" loading="lazy" alt="The Driptones, The Masquerade, Atlanta"></a></li>
+          <li><a href="https://www.instagram.com/p/DQmulLuEo3K/"><img src="assets/img/posters/psych-night-2-clemson.webp" width="640" height="828" loading="lazy" alt="Psych Night 2, Clemson"></a></li>
+          <li><a href="https://www.instagram.com/p/DbT8eenvG7r/"><img src="assets/img/posters/psych.webp" width="640" height="853" loading="lazy" alt="Psych Night 6, Clemson"></a></li>
+          <li><a href="https://www.instagram.com/p/DEh9I5euhGD/"><img src="assets/img/posters/eddies-attic-decatur.webp" width="640" height="800" loading="lazy" alt="Eddie's Attic, Decatur"></a></li>
+          <li><a href="https://www.instagram.com/p/DOO1P7tkoLX/"><img src="assets/img/posters/the-stables-savannah.webp" width="640" height="800" loading="lazy" alt="The Stables, Savannah"></a></li>
+          <li><a href="https://www.instagram.com/p/DdCULG5lDdq/"><img src="assets/img/posters/gps.webp" width="640" height="800" loading="lazy" alt="GPS Fest, Philadelphia"></a></li>
+          <li><a href="https://www.instagram.com/p/DMI6WKkuvK9/"><img src="assets/img/posters/fleetwoods-asheville.webp" width="590" height="690" loading="lazy" alt="Fleetwood's, Asheville"></a></li>
+          <li><a href="https://www.instagram.com/p/DE8Nsb_JaRb/"><img src="assets/img/posters/snowpocalypse-2-at-529-atlanta.webp" width="640" height="800" loading="lazy" alt="Snowpocalypse 2 at 529, Atlanta"></a></li>
+          <li><a href="https://www.instagram.com/p/DUBZnb8ERIL/"><img src="assets/img/posters/cricket.webp" width="640" height="800" loading="lazy" alt="Lucky Cricket Music Festival, Atlanta"></a></li>
+          <li><a href="https://www.instagram.com/p/DMGRXDxuwnv/"><img src="assets/img/posters/smiths-olde-bar-atlanta.webp" width="640" height="800" loading="lazy" alt="Smith's Olde Bar, Atlanta"></a></li>
+          <li><a href="https://www.instagram.com/p/DWwkm6FDoAb/"><img src="assets/img/posters/the-royal-american-charleston.webp" width="640" height="852" loading="lazy" alt="The Royal American, Charleston"></a></li>
+          <li><a href="https://www.instagram.com/p/DZ0hIbxFKHc/"><img src="assets/img/posters/nashville.webp" width="640" height="799" loading="lazy" alt="The East Room, Nashville"></a></li>
+          <li><a href="https://www.instagram.com/p/DO_bOlukXMm/"><img src="assets/img/posters/brain-rot-fest-at-betsys-barn-boone.webp" width="640" height="640" loading="lazy" alt="Brain Rot Fest at Betsy's Barn, Boone"></a></li>
+          <li><a href="https://www.instagram.com/p/DUEFV9mDnYw/"><img src="assets/img/posters/psych-nite-4-columbia.webp" width="640" height="800" loading="lazy" alt="Psych Nite 4, Columbia"></a></li>
+          <li><a href="https://www.instagram.com/p/DeCS6I9yAtl/"><img src="assets/img/posters/boro.webp" width="640" height="800" loading="lazy" alt="Boro Fondo, Murfreesboro"></a></li>
+          <li><a href="https://www.instagram.com/p/DOMHClyEaP0/"><img src="assets/img/posters/stardust-orlando.webp" width="640" height="800" loading="lazy" alt="Stardust, Orlando"></a></li>
+          <li><a href="https://www.instagram.com/p/DMLakKcOojL/"><img src="assets/img/posters/drkmttr-nashville.webp" width="640" height="800" loading="lazy" alt="Drkmttr, Nashville"></a></li>
+          <li><a href="https://www.instagram.com/p/DalC6sqO3Jh/"><img src="assets/img/posters/georgia.webp" width="640" height="743" loading="lazy" alt="Georgia Theatre rooftop, Athens"></a></li>
+          <li><a href="https://www.instagram.com/p/DUOqTjDj19g/"><img src="assets/img/posters/psych-nite-3-clemson.webp" width="640" height="853" loading="lazy" alt="Psych Nite 3, Clemson"></a></li>
+          <li><a href="https://www.instagram.com/p/DR0GEgKkgZa/"><img src="assets/img/posters/fundraiser-for-paws-atlanta.webp" width="640" height="853" loading="lazy" alt="Fundraiser for Paws, Atlanta"></a></li>
+          <li><a href="https://www.instagram.com/p/DZ2_AszlP05/"><img src="assets/img/posters/chicago.webp" width="640" height="799" loading="lazy" alt="Color Club, Chicago"></a></li>
+          <li><a href="https://www.instagram.com/p/DN0vBie3ORq/"><img src="assets/img/posters/psych-night-1-clemson.webp" width="640" height="827" loading="lazy" alt="Psych Night 1, Clemson"></a></li>
+          <li><a href="https://www.instagram.com/p/DCKdh-tPufH/"><img src="assets/img/posters/rujen-and-shock-tea-at-529-atlanta.webp" width="640" height="640" loading="lazy" alt="Rujen and Shock Tea at 529, Atlanta"></a></li>
+          <li><a href="https://www.instagram.com/p/DfVCYCzlNKO/"><img src="assets/img/posters/innerspace.webp" width="640" height="854" loading="lazy" alt="InnerSpace Fall Series, Atlanta"></a></li>
+          <li><a href="https://www.instagram.com/p/DQZ4ElikvQI/"><img src="assets/img/posters/halloween-house-show-atlanta.webp" width="640" height="844" loading="lazy" alt="Halloween house show, Atlanta"></a></li>
+          <li><a href="https://www.instagram.com/p/DVG6dPAjcqX/"><img src="assets/img/posters/jamrock-and-roll-atlanta.webp" width="640" height="800" loading="lazy" alt="Jamrock and Roll, Atlanta"></a></li>
+          <li><a href="https://www.instagram.com/p/DZK32wZDW_Z/"><img src="assets/img/posters/vinyl.webp" width="640" height="801" loading="lazy" alt="Vinyl at Center Stage, Atlanta"></a></li>
+          <li><a href="https://www.instagram.com/p/DI6-ACPJdx0/"><img src="assets/img/posters/first-fridays-at-the-underdog-nashville.webp" width="640" height="640" loading="lazy" alt="First Fridays at The Underdog, Nashville"></a></li>
+          <li><a href="https://www.instagram.com/p/DPwUPoYEZS9/"><img src="assets/img/posters/looseys-gainesville.webp" width="640" height="801" loading="lazy" alt="Loosey's, Gainesville"></a></li>
+          <li><a href="https://www.instagram.com/p/DZs7OE7RJuz/"><img src="assets/img/posters/chattanooga.webp" width="640" height="800" loading="lazy" alt="JJ's Bohemia, Chattanooga"></a></li>
+          <li><a href="https://www.instagram.com/p/DMQsBqqOztj/"><img src="assets/img/posters/hendershots-athens.webp" width="640" height="810" loading="lazy" alt="Hendershot's, Athens"></a></li>
+          <li><a href="https://www.instagram.com/p/DQ9_lhVkuNx/"><img src="assets/img/posters/melon-barn.webp" width="640" height="640" loading="lazy" alt="Melon Barn"></a></li>
+          <li><a href="https://www.instagram.com/p/De2J9lUhYvn/"><img src="assets/img/posters/hollerween.webp" width="640" height="640" loading="lazy" alt="Hollerween, Anderson"></a></li>
+          <li><a href="https://www.instagram.com/p/DJZkXtDx1vl/"><img src="assets/img/posters/neptunes-parlour-raleigh.webp" width="640" height="640" loading="lazy" alt="Neptunes Parlour, Raleigh"></a></li>
+          <li><a href="https://www.instagram.com/p/DIjosKxuRP_/"><img src="assets/img/posters/the-weird-sisters-the-masquerade-atlanta.webp" width="640" height="800" loading="lazy" alt="The Weird Sisters, The Masquerade, Atlanta"></a></li>
+          <li><a href="https://www.instagram.com/p/DbJEnZ7Fmbs/"><img src="assets/img/posters/unicorn.webp" width="640" height="800" loading="lazy" alt="The Drunken Unicorn, Atlanta"></a></li>
+          <li><a href="https://www.instagram.com/p/DNTUfCquaHm/"><img src="assets/img/posters/petras-charlotte.webp" width="640" height="640" loading="lazy" alt="Petra's, Charlotte"></a></li>
+          <li><a href="https://www.instagram.com/p/DPUJnOvETyX/"><img src="assets/img/posters/aubfest-2025-auburn.webp" width="640" height="852" loading="lazy" alt="Aubfest 2025, Auburn"></a></li>
+          <li><a href="https://www.betsys-barn.com/event-details/peach-fest"><img src="assets/img/posters/peach-fest-2026.webp" width="640" height="800" loading="lazy" alt="Peach Fest, Betsy's Barn, Todd NC, August 21 and 22, 2026"></a></li>
+          <li><a href="https://www.instagram.com/p/Dc1NpFhEYmG/"><img src="assets/img/posters/rocktober.webp" width="640" height="809" loading="lazy" alt="Rocktober Weekender, Athens"></a></li>
+          <li><a href="https://www.instagram.com/p/DL-kL5LuExo/"><img src="assets/img/posters/the-tapp-room-boone.webp" width="640" height="800" loading="lazy" alt="The TApp Room, Boone"></a></li>
         </ul>
       </div>
-      <ul class="tours" aria-label="Tour posters">
-        <li><a href="https://www.instagram.com/p/DbJHDrukQJr/"><img src="assets/img/posters/tour-2026-summer.webp" width="900" height="1200" loading="lazy" alt="Drop The Ball tour poster, summer and fall 2026"></a></li>
-        <li><a href="https://www.instagram.com/p/DXgCJqXl-qr/"><img src="assets/img/posters/tour-2026-spring.webp" width="900" height="1054" loading="lazy" alt="Drop The Ball EP release tour poster, spring 2026"></a></li>
-        <li><a href="https://www.instagram.com/p/DORNFNKkWVb/"><img src="assets/img/posters/tour-2025-fall.webp" width="900" height="1200" loading="lazy" alt="2025 fall show dates poster"></a></li>
-        <li><a href="https://www.instagram.com/p/DMVzKNhOS6A/"><img src="assets/img/posters/tour-2025-summer.webp" width="900" height="1125" loading="lazy" alt="2025 summer show dates poster"></a></li>
+    </section>
+
+    <section class="shop" id="shop">
+      <h2><a href="shop.html">Shop</a></h2>
+      <ul>
+        <li><a href="shop.html#ringer"><img src="assets/img/shop/ringer-shirt.webp" width="800" height="800" loading="lazy" alt="">Ringer shirt</a></li>
+        <li><a href="shop.html#cream"><img src="assets/img/shop/cream-shirt.webp" width="800" height="800" loading="lazy" alt="">Cream shirt</a></li>
+        <li><a href="shop.html#vinyl"><img src="assets/img/shop/vinyl.webp" width="800" height="800" loading="lazy" alt="">Vinyl</a></li>
+        <li><a href="shop.html#stickers"><img src="assets/img/shop/sticker.webp" width="800" height="800" loading="lazy" alt="">Stickers</a></li>
       </ul>
+      <a class="button" href="shop.html">See everything</a>
     </section>
 
     <section class="band" id="band" aria-label="The band">
@@ -264,15 +326,13 @@
       </div>
     </section>
 
-    <section class="shop" id="shop">
-      <h2><a href="shop.html">Shop</a></h2>
+    <section class="games" id="games">
+      <h2>Games</h2>
       <ul>
-        <li><a href="shop.html#ringer"><img src="assets/img/shop/ringer-shirt.webp" width="800" height="800" loading="lazy" alt="">Ringer shirt</a></li>
-        <li><a href="shop.html#cream"><img src="assets/img/shop/cream-shirt.webp" width="800" height="800" loading="lazy" alt="">Cream shirt</a></li>
-        <li><a href="shop.html#vinyl"><img src="assets/img/shop/vinyl.webp" width="800" height="800" loading="lazy" alt="">Vinyl</a></li>
-        <li><a href="shop.html#stickers"><img src="assets/img/shop/sticker.webp" width="800" height="800" loading="lazy" alt="">Stickers</a></li>
+        <li><a href="games/old-fashioned.html"><img src="assets/img/old-fashioned.jpg" width="600" height="600" loading="lazy" alt=""><strong>Old Fashioned</strong><span>Three roads, one gig. Jump the skulls, drink the tea.</span></a></li>
+        <li><a href="games/biopsy.html"><img src="assets/img/meet-you-in-a-biopsy.jpg" width="600" height="600" loading="lazy" alt=""><strong>Meet You In A Biopsy</strong><span>Step into the cover and operate on a bandmate.</span></a></li>
+        <li><a href="games/soup.html"><img src="assets/img/games/bowl.webp" width="359" height="307" loading="lazy" alt=""><strong>Eyeball Soup</strong><span>There is a maze at the bottom of the bowl.</span></a></li>
       </ul>
-      <a class="button" href="shop.html">See everything</a>
     </section>
   </main>
 
@@ -281,62 +341,9 @@
       <h2>Book the band</h2>
       <p><a class="mail" href="mailto:shockteaband@gmail.com?subject=Booking%20Shock%20Tea">shockteaband@gmail.com</a></p>
     </div>
-    <div class="strip posters" tabindex="0" role="region" aria-label="Show posters">
-      <ul>
-        <li><a href="https://www.instagram.com/p/DWwvL_hlBgG/"><img src="assets/img/posters/city-of-the-sun-aisle-5-atlanta.webp" width="600" height="799" loading="lazy" alt="City of the Sun, Aisle 5, Atlanta"></a></li>
-        <li><a href="https://www.instagram.com/p/DV_gaB1ESm0/"><img src="assets/img/posters/aubfest.webp" width="512" height="640" loading="lazy" alt="Aubfest VIII, Auburn"></a></li>
-        <li><a href="https://www.instagram.com/p/DYU4yqVESSU/"><img src="assets/img/posters/grocery-bag-eyedrum-atlanta.webp" width="640" height="853" loading="lazy" alt="Grocery Bag, Eyedrum, Atlanta"></a></li>
-        <li><a href="https://www.instagram.com/p/DObXokKDZxf/"><img src="assets/img/posters/camp-transylvania.webp" width="640" height="800" loading="lazy" alt="Camp Transylvania"></a></li>
-        <li><a href="https://www.instagram.com/p/DMBJb9CPBpG/"><img src="assets/img/posters/the-nick.webp" width="640" height="808" loading="lazy" alt="The Nick, Birmingham"></a></li>
-        <li><a href="https://www.instagram.com/p/DIwyhotP5VW/"><img src="assets/img/posters/sunbeam-sound-machine-aisle-5-atlanta.webp" width="640" height="800" loading="lazy" alt="Sunbeam Sound Machine, Aisle 5, Atlanta"></a></li>
-        <li><a href="https://www.instagram.com/p/DOjT1tMDcrD/"><img src="assets/img/posters/the-ghastly-gathering-marietta.webp" width="640" height="753" loading="lazy" alt="The Ghastly Gathering, Marietta"></a></li>
-        <li><a href="https://www.instagram.com/p/DbBi5_hlP9c/"><img src="assets/img/posters/avl.webp" width="640" height="804" loading="lazy" alt="AVL Sounds Fest, Asheville"></a></li>
-        <li><a href="https://www.instagram.com/p/DHghHbXur1o/"><img src="assets/img/posters/the-driptones-the-masquerade-atlanta.webp" width="640" height="792" loading="lazy" alt="The Driptones, The Masquerade, Atlanta"></a></li>
-        <li><a href="https://www.instagram.com/p/DQmulLuEo3K/"><img src="assets/img/posters/psych-night-2-clemson.webp" width="640" height="828" loading="lazy" alt="Psych Night 2, Clemson"></a></li>
-        <li><a href="https://www.instagram.com/p/DbT8eenvG7r/"><img src="assets/img/posters/psych.webp" width="640" height="853" loading="lazy" alt="Psych Night 6, Clemson"></a></li>
-        <li><a href="https://www.instagram.com/p/DEh9I5euhGD/"><img src="assets/img/posters/eddies-attic-decatur.webp" width="640" height="800" loading="lazy" alt="Eddie's Attic, Decatur"></a></li>
-        <li><a href="https://www.instagram.com/p/DOO1P7tkoLX/"><img src="assets/img/posters/the-stables-savannah.webp" width="640" height="800" loading="lazy" alt="The Stables, Savannah"></a></li>
-        <li><a href="https://www.instagram.com/p/DdCULG5lDdq/"><img src="assets/img/posters/gps.webp" width="640" height="800" loading="lazy" alt="GPS Fest, Philadelphia"></a></li>
-        <li><a href="https://www.instagram.com/p/DMI6WKkuvK9/"><img src="assets/img/posters/fleetwoods-asheville.webp" width="590" height="690" loading="lazy" alt="Fleetwood's, Asheville"></a></li>
-        <li><a href="https://www.instagram.com/p/DE8Nsb_JaRb/"><img src="assets/img/posters/snowpocalypse-2-at-529-atlanta.webp" width="640" height="800" loading="lazy" alt="Snowpocalypse 2 at 529, Atlanta"></a></li>
-        <li><a href="https://www.instagram.com/p/DUBZnb8ERIL/"><img src="assets/img/posters/cricket.webp" width="640" height="800" loading="lazy" alt="Lucky Cricket Music Festival, Atlanta"></a></li>
-        <li><a href="https://www.instagram.com/p/DMGRXDxuwnv/"><img src="assets/img/posters/smiths-olde-bar-atlanta.webp" width="640" height="800" loading="lazy" alt="Smith's Olde Bar, Atlanta"></a></li>
-        <li><a href="https://www.instagram.com/p/DWwkm6FDoAb/"><img src="assets/img/posters/the-royal-american-charleston.webp" width="640" height="852" loading="lazy" alt="The Royal American, Charleston"></a></li>
-        <li><a href="https://www.instagram.com/p/DZ0hIbxFKHc/"><img src="assets/img/posters/nashville.webp" width="640" height="799" loading="lazy" alt="The East Room, Nashville"></a></li>
-        <li><a href="https://www.instagram.com/p/DO_bOlukXMm/"><img src="assets/img/posters/brain-rot-fest-at-betsys-barn-boone.webp" width="640" height="640" loading="lazy" alt="Brain Rot Fest at Betsy's Barn, Boone"></a></li>
-        <li><a href="https://www.instagram.com/p/DUEFV9mDnYw/"><img src="assets/img/posters/psych-nite-4-columbia.webp" width="640" height="800" loading="lazy" alt="Psych Nite 4, Columbia"></a></li>
-        <li><a href="https://www.instagram.com/p/DeCS6I9yAtl/"><img src="assets/img/posters/boro.webp" width="640" height="800" loading="lazy" alt="Boro Fondo, Murfreesboro"></a></li>
-        <li><a href="https://www.instagram.com/p/DOMHClyEaP0/"><img src="assets/img/posters/stardust-orlando.webp" width="640" height="800" loading="lazy" alt="Stardust, Orlando"></a></li>
-        <li><a href="https://www.instagram.com/p/DMLakKcOojL/"><img src="assets/img/posters/drkmttr-nashville.webp" width="640" height="800" loading="lazy" alt="Drkmttr, Nashville"></a></li>
-        <li><a href="https://www.instagram.com/p/DalC6sqO3Jh/"><img src="assets/img/posters/georgia.webp" width="640" height="743" loading="lazy" alt="Georgia Theatre rooftop, Athens"></a></li>
-        <li><a href="https://www.instagram.com/p/DUOqTjDj19g/"><img src="assets/img/posters/psych-nite-3-clemson.webp" width="640" height="853" loading="lazy" alt="Psych Nite 3, Clemson"></a></li>
-        <li><a href="https://www.instagram.com/p/DR0GEgKkgZa/"><img src="assets/img/posters/fundraiser-for-paws-atlanta.webp" width="640" height="853" loading="lazy" alt="Fundraiser for Paws, Atlanta"></a></li>
-        <li><a href="https://www.instagram.com/p/DZ2_AszlP05/"><img src="assets/img/posters/chicago.webp" width="640" height="799" loading="lazy" alt="Color Club, Chicago"></a></li>
-        <li><a href="https://www.instagram.com/p/DN0vBie3ORq/"><img src="assets/img/posters/psych-night-1-clemson.webp" width="640" height="827" loading="lazy" alt="Psych Night 1, Clemson"></a></li>
-        <li><a href="https://www.instagram.com/p/DCKdh-tPufH/"><img src="assets/img/posters/rujen-and-shock-tea-at-529-atlanta.webp" width="640" height="640" loading="lazy" alt="Rujen and Shock Tea at 529, Atlanta"></a></li>
-        <li><a href="https://www.instagram.com/p/DfVCYCzlNKO/"><img src="assets/img/posters/innerspace.webp" width="640" height="854" loading="lazy" alt="InnerSpace Fall Series, Atlanta"></a></li>
-        <li><a href="https://www.instagram.com/p/DQZ4ElikvQI/"><img src="assets/img/posters/halloween-house-show-atlanta.webp" width="640" height="844" loading="lazy" alt="Halloween house show, Atlanta"></a></li>
-        <li><a href="https://www.instagram.com/p/DVG6dPAjcqX/"><img src="assets/img/posters/jamrock-and-roll-atlanta.webp" width="640" height="800" loading="lazy" alt="Jamrock and Roll, Atlanta"></a></li>
-        <li><a href="https://www.instagram.com/p/DZK32wZDW_Z/"><img src="assets/img/posters/vinyl.webp" width="640" height="801" loading="lazy" alt="Vinyl at Center Stage, Atlanta"></a></li>
-        <li><a href="https://www.instagram.com/p/DI6-ACPJdx0/"><img src="assets/img/posters/first-fridays-at-the-underdog-nashville.webp" width="640" height="640" loading="lazy" alt="First Fridays at The Underdog, Nashville"></a></li>
-        <li><a href="https://www.instagram.com/p/DPwUPoYEZS9/"><img src="assets/img/posters/looseys-gainesville.webp" width="640" height="801" loading="lazy" alt="Loosey's, Gainesville"></a></li>
-        <li><a href="https://www.instagram.com/p/DZs7OE7RJuz/"><img src="assets/img/posters/chattanooga.webp" width="640" height="800" loading="lazy" alt="JJ's Bohemia, Chattanooga"></a></li>
-        <li><a href="https://www.instagram.com/p/DMQsBqqOztj/"><img src="assets/img/posters/hendershots-athens.webp" width="640" height="810" loading="lazy" alt="Hendershot's, Athens"></a></li>
-        <li><a href="https://www.instagram.com/p/DQ9_lhVkuNx/"><img src="assets/img/posters/melon-barn.webp" width="640" height="640" loading="lazy" alt="Melon Barn"></a></li>
-        <li><a href="https://www.instagram.com/p/De2J9lUhYvn/"><img src="assets/img/posters/hollerween.webp" width="640" height="640" loading="lazy" alt="Hollerween, Anderson"></a></li>
-        <li><a href="https://www.instagram.com/p/DJZkXtDx1vl/"><img src="assets/img/posters/neptunes-parlour-raleigh.webp" width="640" height="640" loading="lazy" alt="Neptunes Parlour, Raleigh"></a></li>
-        <li><a href="https://www.instagram.com/p/DIjosKxuRP_/"><img src="assets/img/posters/the-weird-sisters-the-masquerade-atlanta.webp" width="640" height="800" loading="lazy" alt="The Weird Sisters, The Masquerade, Atlanta"></a></li>
-        <li><a href="https://www.instagram.com/p/DbJEnZ7Fmbs/"><img src="assets/img/posters/unicorn.webp" width="640" height="800" loading="lazy" alt="The Drunken Unicorn, Atlanta"></a></li>
-        <li><a href="https://www.instagram.com/p/DNTUfCquaHm/"><img src="assets/img/posters/petras-charlotte.webp" width="640" height="640" loading="lazy" alt="Petra's, Charlotte"></a></li>
-        <li><a href="https://www.instagram.com/p/DPUJnOvETyX/"><img src="assets/img/posters/aubfest-2025-auburn.webp" width="640" height="852" loading="lazy" alt="Aubfest 2025, Auburn"></a></li>
-        <li><a href="https://www.betsys-barn.com/event-details/peach-fest"><img src="assets/img/posters/peach-fest-2026.webp" width="640" height="800" loading="lazy" alt="Peach Fest, Betsy's Barn, Todd NC, August 21 and 22, 2026"></a></li>
-        <li><a href="https://www.instagram.com/p/Dc1NpFhEYmG/"><img src="assets/img/posters/rocktober.webp" width="640" height="809" loading="lazy" alt="Rocktober Weekender, Athens"></a></li>
-        <li><a href="https://www.instagram.com/p/DL-kL5LuExo/"><img src="assets/img/posters/the-tapp-room-boone.webp" width="640" height="800" loading="lazy" alt="The TApp Room, Boone"></a></li>
-      </ul>
-    </div>
     <details>
       <summary>Photo and poster credits</summary>
-      <p>Nik Howlett by <a href="https://www.instagram.com/clivepearse_1994/">clivepearse_1994</a>, <a href="https://www.instagram.com/lanebmagazine/">lanebmagazine</a> <a href="https://www.instagram.com/adequate_chad/">Adequate Chad</a>, <a href="https://www.instagram.com/linusingram.creative/">Linus Ingram</a> and <a href="https://www.instagram.com/tannerrreid/">tannerrreid</a>. Quaid Patterson and Andrew Pangus by <a href="https://www.instagram.com/lanebmagazine/">lanebmagazine</a>, <a href="https://www.instagram.com/linusingram.creative/">Linus Ingram</a> <a href="https://www.instagram.com/garrettcardoso.mp3/">Garrett Cardoso</a>, <a href="https://www.instagram.com/tannerrreid/">tannerrreid</a>, <a href="https://www.instagram.com/clivepearse_1994/">clivepearse_1994</a> and <a href="https://www.instagram.com/adequate_chad/">Adequate Chad</a>. Rooftop video by <a href="https://www.instagram.com/athensgalivemusic/">Athens GA Live Music</a>.</p>
+      <p>Nik Howlett by <a href="https://www.instagram.com/clivepearse_1994/">clivepearse_1994</a>, <a href="https://www.instagram.com/lanebmagazine/">lanebmagazine</a> <a href="https://www.instagram.com/adequate_chad/">Adequate Chad</a>, <a href="https://www.instagram.com/linusingram.creative/">Linus Ingram</a> and <a href="https://www.instagram.com/tannerrreid/">tannerrreid</a>. Quaid Patterson and Andrew Pangus by <a href="https://www.instagram.com/lanebmagazine/">lanebmagazine</a>, <a href="https://www.instagram.com/linusingram.creative/">Linus Ingram</a> <a href="https://www.instagram.com/garrettcardoso.mp3/">Garrett Cardoso</a>, <a href="https://www.instagram.com/tannerrreid/">tannerrreid</a>, <a href="https://www.instagram.com/clivepearse_1994/">clivepearse_1994</a> and <a href="https://www.instagram.com/adequate_chad/">Adequate Chad</a>. The bass in the opening scene is from a photo by <a href="https://www.instagram.com/thrashbear/">thrashbear</a>. Rooftop video by <a href="https://www.instagram.com/athensgalivemusic/">Athens GA Live Music</a>.</p>
       <p>Tour posters: summer and fall 2026 by <a href="https://www.instagram.com/ron_route/">ron_route</a>, spring 2026 and fall 2025 by <a href="https://www.instagram.com/my3leafclover/">my3leafclover</a>, summer 2025 by <a href="https://www.instagram.com/psykickstudio/">psykickstudio</a>. Each show poster links to the post it came from, apart from Peach Fest, which links to the event page. Single covers by <a href="https://www.instagram.com/apdtum/">apdtum</a>.</p>
       <p>The Super Reverb grille in the opening scene is from a photo by <a href="https://commons.wikimedia.org/wiki/File:1964_Fender_Super_Reverb.JPG">GabeMc</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
     </details>

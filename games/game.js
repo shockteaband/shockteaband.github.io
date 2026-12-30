@@ -92,6 +92,7 @@ function game({ id, start, frame, still, cast = {} }) {
     }
     return rows;
   };
+  g.wrap = wrap;
   const speak = (dt, time) => {
     const d = g.dialog;
     const [who, words] = d.lines[d.n];
